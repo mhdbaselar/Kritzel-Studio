@@ -1,0 +1,54 @@
+.wide { width: min(calc(100% - 1.5rem), 94rem) }
+.game-view { padding: 1rem 0; display: grid; gap: .85rem }
+.game-bar { display: flex; gap: 1rem; align-items: center; padding: .8rem 1.25rem; background: var(--paper); border: 1px solid var(--line); border-radius: 14px }
+.game-bar h1 { font-size: 1.45rem; letter-spacing: -.045em }
+.game-bar small { color: var(--accent); font-weight: 700 }
+.prompt { flex: 1; display: grid; justify-items: center; text-align: center; overflow-wrap: anywhere; min-width: 0; font-weight: 700 }
+#game-hint { color: var(--accent); letter-spacing: .14em }
+.timer { font-variant-numeric: tabular-nums; background: var(--soft); color: var(--accent); padding: .45rem .7rem; border-radius: .6rem; font-size: 1.2rem }
+.timer[data-urgent=true] { background: var(--orange); color: var(--ink) }
+.game-layout { display: grid; grid-template-columns: minmax(10rem, .85fr) minmax(0, 3fr) minmax(13rem, 1.15fr); gap: .85rem; align-items: start }
+.game-layout h2 { font-size: 1.27rem }
+.player-panel,.chat-panel { display: grid; gap: .75rem; min-width: 0; padding: 1rem }
+.player-actions,.board-panel,.toolbar { display: grid; gap: .55rem }
+.canvas-wrap { position: relative }
+#canvas { width: 100%; aspect-ratio: 3 / 2; height: auto; display: block; border-radius: 14px; outline: 1px solid var(--line); outline-offset: -1px; background: white }
+#canvas[data-active=true] { cursor: crosshair; touch-action: none }
+.overlay { position: absolute; inset: .4rem; overflow: auto; background: var(--paper); color: var(--ink); display: flex; flex-direction: column; justify-content: safe center; align-items: center; gap: .6rem; border-radius: 12px; padding: .75rem }
+.overlay .actions { justify-content: center }
+.overlay button { overflow-wrap: anywhere; max-width: 100% }
+.overlay .result-list { width: min(100%,26rem) }
+.toolbar { padding: .55rem }
+.palette,.tool-row { display: flex; flex-wrap: wrap; gap: .22rem }
+.tool-row button,.tool-row select,.swatch { min-width: 44px; min-height: 44px; padding: .4rem .5rem; font-size: .88rem }
+.swatch { display: grid; place-items: center; border-color: transparent; padding: 0 }
+.swatch::before { content:''; background: var(--swatch); width: 24px; height: 24px; border-radius: 50%; border: 1px solid #7d788c70 }
+[aria-pressed=true],[aria-current=true] { background: var(--soft); border-color: var(--accent); color: var(--accent) }
+.chat-feed { height: clamp(12rem,42vh,32rem); overflow: auto; overscroll-behavior: contain }
+.chat-feed p { font-size: .9rem; overflow-wrap: anywhere }
+.bubble { padding: .45rem 0; color: var(--ink); border-bottom: 1px solid var(--line) }
+.bubble[data-kind=guessed] { color: var(--good); font-weight: 700 }
+.chat-form { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .35rem }
+.chat-form button,.chat-form input { padding: .5rem }
+.chat-preview,.game-nav { display: none }
+@media (max-width: 63.99rem) {
+  .game-layout { grid-template-columns: minmax(0,1fr) }
+  .game-view { min-height: calc(100dvh - 5rem); align-content: start }
+  .game-bar { flex-wrap: wrap; gap: .3rem .6rem; padding: .55rem .8rem }
+  .game-bar > div:first-child { flex: 1; min-width: 0 }
+  .prompt { order: 2; flex: 1 0 100%; justify-items: start; text-align: start }
+  .game-layout:not([data-panel=players]) .player-panel,
+  .game-layout:not([data-panel=game]) .board-panel,
+  .game-layout[data-panel=players] .chat-panel,
+  .game-layout[data-drawing=true][data-panel=game] .chat-panel { display: none }
+  .game-nav { display: grid; grid-template-columns: repeat(3,1fr); gap: .35rem; padding-block: .4rem; position: sticky; bottom: 0; background: var(--bg) }
+  .game-layout[data-drawing=true][data-panel=game] .chat-preview { display: grid; text-align: start; overflow-wrap: anywhere }
+  .chat-feed { height: clamp(4.5rem,15dvh,9rem) }
+  .game-layout[data-panel=chat] .chat-feed { height: clamp(5rem,calc(100dvh - 23rem),30rem) }
+  .game-view:has(#chat-input:focus) .game-nav { position: static }
+}
+@media (orientation: landscape) and (max-height: 34rem) and (min-width: 37rem) and (max-width: 63.99rem) {
+  .game-layout[data-panel=game] { grid-template-columns: 1.2fr 1fr }
+  .game-layout[data-drawing=true][data-panel=game] .board-panel { display: contents }
+  .canvas-wrap { width: min(100%, max(15rem, 73vh)) }
+}

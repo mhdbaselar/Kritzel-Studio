@@ -1,0 +1,7 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8123:8123"
+    environment:
+      KRITZEL_ALLOWED_ORIGINS: ${KRITZEL_ALLOWED_ORIGINS:-}
